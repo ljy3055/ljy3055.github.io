@@ -1,0 +1,17 @@
+# Git ignore
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+desktop.ini
+
+# Node (if any)
+node_modules/
+
+# Claude (local settings)
+.claude/

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LJY 的个人主页</title>
+  <meta name="description" content="LJY的个人主页 - 技术与创意的碰撞" />
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/global.css" />
+  <link rel="stylesheet" href="./css/index.css" />
+  <link rel="stylesheet" href="./css/markdown.css" />
+  <!-- Critical versioning -->
+  <script src="./js/version.js"></script>
+  <!-- Inline critical theme script to avoid FOUC -->
+  <script src="./js/theme.js"></script>
+
+  <!-- Lenis from CDN for smooth scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="./js/smooth-scroll.js"></script>
+  <script src="./js/navbar.js"></script>
+
+  <!-- Deferred Scripts -->
+  <script defer src="./js/cards.js"></script>
+  <script defer src="./js/vendor/marked.min.js"></script>
+  <script defer src="./js/vendor/marked-footnote.min.js"></script>
+  <script defer src="./js/renderer.js"></script>
+  <script defer src="./js/uptime.js"></script>
+  <script defer src="./js/hero-bg.js"></script>
+
+  <!-- UI Loader Script -->
+  <script src="./js/loader.js"></script>
+</head>
+
+<body class="loading">
+
+  <!-- ========== Loader Overlay ========== -->
+  <div id="loader" class="loader-overlay" aria-hidden="true">
+    <div class="loader-panel loader-panel--top">
+      <div class="loader-line"></div>
+    </div>
+    <div class="loader-panel loader-panel--bottom">
+      <div class="loader-line"></div>
+    </div>
+  </div>
+
+  <!-- ========== Hero ========== -->
+  <section class="hero">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <h1 class="hero__greeting">VECTOR VALUE</h1>
+    <p class="hero__subtitle">Engineering precision, Entrepreneurial vision</p>
+    <div class="hero__scroll-indicator" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ========== Header & Navigation (Sticky & Floating) ========== -->
+  <div class="site-header-wrapper">
+    <header class="site-header">
+      <div class="container">
+        <a href="./index.html" class="site-header__logo">LJY</a>
+        <nav class="site-header__nav">
+          <a href="#articles">文章</a>
+          <a href="#projects">作品</a>
+          <a href="#photos">照片</a>
+          <a href="#about">关于</a>
+          <a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener" title="开往-随机访问">开往</a>
+        </nav>
+        <button class="theme-toggle" onclick="toggleTheme(event)" aria-label="切换主题">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <!-- ========== Articles ========== -->
+  <section id="articles" class="section">
+    <div class="container">
+      <h2 class="about__heading fade-up">文章</h2>
+      <div class="about__divider fade-up"></div>
+      <div class="card-grid" id="articles-track">
+        <!-- Cards auto-loaded by cards.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Projects ========== -->
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 class="about__heading fade-up">作品</h2>
+      <div class="about__divider fade-up"></div>
+      <div class="card-grid" id="projects-track">
+        <!-- Cards auto-loaded by cards.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Photos ========== -->
+  <section id="photos" class="section">
+    <div class="container">
+      <h2 class="about__heading fade-up">照片</h2>
+      <div class="about__divider fade-up"></div>
+      <div class="card-grid" id="photos-track">
+        <!-- Cards auto-loaded by cards.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== About ========== -->
+  <section id="about" class="section about">
+    <div class="container">
+      <h2 class="about__heading fade-up">关于</h2>
+      <div class="about__divider fade-up"></div>
+
+      <div class="bento-grid fade-up">
+        <!-- Row 1: About Me (8) + Education (4) -->
+        <div class="bento-card col-span-8 bento-card--hero bento-card--primary">
+          <div class="avatar-placeholder" style="flex-shrink: 0;">
+            <img src="./assets/img/avatar.webp" alt="Avatar" loading="lazy">
+          </div>
+          <div class="hero-content">
+            <div class="bento-card__label"> </div>
+            <h3 class="hero-huge-title">About Me.</h3>
+            <div class="bento-card__text"
+              style="font-weight: 600; font-size: 1.25rem; color: #fff; margin-bottom: 4px;">你好，我是 LJY </div>
+          </div>
+        </div>
+
+        <div class="bento-card col-span-4 bento-card--surface">
+          <div class="bento-card__label"> </div>
+          <div class="bento-card__title">教育背景</div>
+          <div class="education-list">
+            <a href="https://www.xidian.edu.cn/" target="_blank" rel="noopener noreferrer" class="education-card">
+              <img src="./assets/img/XDUlogo.webp" alt="Xidian University Logo" class="education-card__bg" loading="lazy">
+              <p class="education-card__year">2025 入学</p>
+              <h4 class="education-card__school">西安电子科技大学</h4>
+              <p class="education-card__desc">机械电子系</p>
+            </a>
+            <a href="https://www.hangzhouhuaoshi.com/" target="_blank" rel="noopener noreferrer" class="education-card">
+              <img src="./assets/img/hanggaologo.webp" alt="Hangzhou High School Logo" class="education-card__bg" loading="lazy">
+              <p class="education-card__year">2022 - 2025</p>
+              <h4 class="education-card__school">浙江省杭州高级中学</h4>
+              <p class="education-card__desc">高中</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Row 2: Skills (6) + Learning (6) -->
+        <div class="bento-card col-span-6 bento-card--surface">
+          <div class="bento-card__label"> </div>
+          <div class="bento-card__title">专业技能</div>
+          <div class="skills-container" style="margin-top: 20px;">
+            <!-- 嵌入式 -->
+            <div class="bento-cat">
+              <div class="bento-cat-header">
+                <span class="bento-cat-header__title">嵌入式</span>
+              </div>
+              <div class="tag-cloud">
+                <span class="bento-tag">Arduino</span>
+                <span class="bento-tag">STM32</span>
+                <span class="bento-tag">TImsp</span>
+                <span class="bento-tag">ESP32</span>
+                <span class="bento-tag">Raspberry Pi</span>
+                <span class="bento-tag">AMD Zynq SoC</span>
+              </div>
+            </div>
+            <!-- 硬件 -->
+            <div class="bento-cat">
+              <div class="bento-cat-header">
+                <span class="bento-cat-header__title">硬件</span>
+              </div>
+              <div class="tag-cloud">
+                <span class="bento-tag">Altium Designer</span>
+                <span class="bento-tag">嘉立创LCEDA</span>
+                <span class="bento-tag">Solidworks Design</span>
+                <span class="bento-tag">Multisim</span>
+                <span class="bento-tag">AMD Vivado</span>
+              </div>
+            </div>
+            <!-- 开发 -->
+            <div class="bento-cat">
+              <div class="bento-cat-header">
+                <span class="bento-cat-header__title">开发</span>
+              </div>
+              <div class="tag-cloud">
+                <span class="bento-tag">C</span>
+                <span class="bento-tag">Python</span>
+                <span class="bento-tag">FreeRTOS</span>
+                <span class="bento-tag">Linux</span>
+                <span class="bento-tag">AMD Vitis</span>
+                <span class="bento-tag">CubeMX toolkit</span>
+                <span class="bento-tag">OpenCV</span>
+                <span class="bento-tag">OpenMV</span>
+                <span class="bento-tag">Intel OpenVINO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Learning Directions (6) -->
+        <div class="bento-card col-span-6 bento-card--surface">
+          <div class="bento-card__label"> </div>
+          <div class="bento-card__title">学习方向</div>
+          <div class="skills-container" style="margin-top: 20px;">
+            <div class="bento-cat">
+              <div class="bento-cat-header">
+                <span class="bento-cat-header__title">人工智能方向</span>
+              </div>
+              <div class="tag-cloud">
+                <span class="bento-tag">机器学习</span>
+                <span class="bento-tag">深度学习</span>
+                <span class="bento-tag">目标检测</span>
+                <span class="bento-tag">图像处理方向</span>
+                <span class="bento-tag">嵌入式人工智能</span>
+                <span class="bento-tag">模型压缩与���署</span>
+              </div>
+            </div>
+            <div class="bento-cat">
+              <div class="bento-cat-header">
+                <span class="bento-cat-header__title">硬件相关</span>
+              </div>
+              <div class="tag-cloud">
+                <span class="bento-tag">微电子科学与工程</span>
+                <span class="bento-tag">嵌入式系统设计</span>
+                <span class="bento-tag">自动化设计与创新</span>
+                <span class="bento-tag">传感器设计</span>
+                <span class="bento-tag">硬件驱动开发</span>
+                <span class="bento-tag">计算机视觉</span>
+              </div>
+            </div>
+            <div class="bento-cat">
+              <div class="bento-cat-header">
+                <span class="bento-cat-header__title">学术科研</span>
+              </div>
+              <div class="tag-cloud">
+                <span class="bento-tag">信号与系统</span>
+                <span class="bento-tag">自动控制原理</span>
+                <span class="bento-tag">数字信号处理</span>
+                <span class="bento-tag">数字信号调制</span>
+                <span class="bento-tag">模式识别</span>
+                <span class="bento-tag">机器学习</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Hobbies (10, short) + Contact (2) -->
+        <div class="bento-card col-span-10 bento-card--surface bento-card--short">
+          <div class="bento-card__label"> </div>
+          <div class="bento-card__title">日常</div>
+          <div class="bento-grid"
+            style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 8px; padding-left: 12px;">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <h4 style="font-weight: 800; font-size: 0.95rem;">摄影</h4>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">风景、人像。记录摄影用它来转</p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <h4 style="font-weight: 800; font-size: 0.95rem;">音乐</h4>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">喜欢纯音乐，能给我无限乐趣</p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <h4 style="font-weight: 800; font-size: 0.95rem;">探索</h4>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">探索未知的事情和新的领域</p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <h4 style="font-weight: 800; font-size: 0.95rem;">游戏</h4>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">Minecraft, Cities: Skylines 2, Stellaris...
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-card col-span-2 bento-card--surface bento-card--short">
+          <div class="bento-card__label"> </div>
+          <div class="bento-card__title">联系</div>
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px;">
+            <a href="https://github.com/ljy3055" target="_blank"
+              style="display: flex; align-items: center; gap: 10px; color: var(--text-secondary); transition: all 0.3s ease;"
+              onmouseover="this.style.color='var(--text-primary)'; this.style.transform='translateX(4px)'"
+              onmouseout="this.style.color='var(--text-secondary)'; this.style.transform='none'">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#005bc1" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7a3.37 3.37 0 0 0-.94 2.58V22">
+                </path>
+              </svg>
+              <span style="font-size: 0.9rem; font-weight: 600;">GitHub</span>
+            </a>
+            <a href="mailto:sxjia_xdu@foxmail.com"
+              style="display: flex; align-items: center; gap: 10px; color: var(--text-secondary); transition: all 0.3s ease;"
+              onmouseover="this.style.color='var(--text-primary)'; this.style.transform='translateX(4px)'"
+              onmouseout="this.style.color='var(--text-secondary)'; this.style.transform='none'">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#005bc1" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span style="font-size: 0.9rem; font-weight: 600;">Email</span>
+            </a>
+          </div>
+        </div>
+
+      </div> <!-- End bento-grid -->
+    </div> <!-- End container -->
+  </section>
+
+  <!-- ========== Footer ========== -->
+  <footer class="site-footer">
+    <p>&copy;2026 LJY. All Rights Reserved.</p>
+    <div class="site-footer__links">
+      <a href="./feed.xml" class="site-footer__link" title=" RSS Feed ">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 11a9 9 0 0 1 9 9" />
+          <path d="M4 4a16 16 0 0 1 16 16" />
+          <circle cx="5" cy="19" r="1" />
+        </svg>RSS
+      </a>
+      <a href="https://github.com/ljy3055" class="site-footer__link" title=" GitHub ">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7a3.37 3.37 0 0 0-.94 2.58V22">
+          </path>
+        </svg>GitHub
+      </a>
+      <a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener" class="site-footer__link"
+        title=" 开往-随机访问 ">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="16" height="16" x="4" y="3" rx="2" />
+          <path d="M4 11h16" />
+          <path d="M12 3v8" />
+          <path d="m8 19-2 3" />
+          <path d="m16 19 2 3" />
+        </svg>开往
+      </a>
+      <a href="https://icp.gov.moe/?keyword=20261023" target="_blank" class="site-footer__link" title=" 粤ICP备案 ">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>粤ICP备20261023号
+      </a>
+    </div>
+    <div class="site-footer__status">
+      Unix time: <span id="unix-timestamp">0000000000</span> |
+      Uptime: <span id="site-uptime">0d 0h 0m 0s</span>
+    </div>
+  </footer>
+
+  <!-- ========== Article Modal ========== -->
+  <div id="article-modal" class="article-modal" aria-hidden="true">
+    <div class="article-modal__backdrop"></div>
+    <div class="article-modal__content-wrapper" id="article-modal-wrapper">
+      <main class="post-page">
+        <header class="modal-header">
+          <button class="modal-close-btn" id="close-modal-btn" aria-label="关闭页面">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+          </button>
+          <div class="modal-header__title" id="modal-header-title"></div>
+          <div style="width: 40px;"></div> <!-- Spacer for flex centering -->
+        </header>
+
+        <div class="modal-body" id="modal-body" data-lenis-prevent="true">
+          <div class="modal-body-content">
+            <div class="post-meta" id="post-meta"></div>
+
+            <article id="post-content" class="markdown-body">
+              <!-- Content rendered by renderer.js -->
+            </article>
+
+            <nav class="post-navigation hidden" id="post-navigation">
+              <a href="#" id="nav-prev" class="nav-link hidden">
+                <span class="nav-label">上一篇</span>
+                <span class="nav-title" id="nav-prev-title"></span>
+              </a>
+              <a href="#" class="nav-link nav-home" id="close-nav-btn">
+                <span class="nav-label">返回</span>
+                <span class="nav-title">首页</span>
+              </a>
+              <a href="#" id="nav-next" class="nav-link hidden">
+                <span class="nav-label">下一篇</span>
+                <span class="nav-title" id="nav-next-title"></span>
+              </a>
+            </nav>
+          </div>
+        </div>
+
+        <!-- ========== Back to Top Button ========== -->
+        <button id="modal-back-to-top" class="back-to-top" aria-label="回到顶部">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </button>
+      </main>
+    </div>
+  </div>
+
+</body>
+
+</html>
